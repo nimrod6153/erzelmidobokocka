@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/brython@3/brython.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/brython@3/brython_stdlib.min.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kocka dobás</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #E8F4F8 0%, #D4E9ED 50%, #C9E4CA 100%);
+      font-family: 'Georgia', serif;
+    }
+    
+    #cube {
+      width: 150px;
+      height: 150px;
+      border: 3px solid #5B8A72;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      opacity: 0;
+      transform: translateY(-200px) rotate(0deg);
+      transition: none;
+    }
+    
+    #cube img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    #cube.rolling {
+      animation: roll 1.5s ease-out forwards;
+    }
+    
+    #cube.zooming {
+      animation: roll 1.5s ease-out forwards, zoom 0.8s ease-out 1.5s forwards;
+    }
+    
+    @keyframes roll {
+      0% { 
+        opacity: 1;
+        transform: translateY(-200px) rotate(0deg);
+      }
+      100% { 
+        opacity: 1;
+        transform: translateY(0) rotate(720deg);
+      }
+    }
+    
+    @keyframes zoom {
+      0% { transform: translateY(0) rotate(720deg) scale(1); }
+      100% { transform: translateY(0) rotate(720deg) scale(2); }
+    }
+    
+    .controls {
+      margin-top: 80px;
+    }
+    
+    #rollBtn {
+      padding: 14px 40px;
+      font-size: 16px;
+      font-family: 'Georgia', serif;
+      border: 2px solid #5B8A72;
+      border-radius: 25px;
+      cursor: pointer;
+      background: #5B8A72;
+      color: white;
+    }
+    
+    #rollBtn:hover {
+      background: #4A7A62;
+    }
+    
+    #rollBtn:disabled {
+      background: #9CB8A8;
+      border-color: #9CB8A8;
+      cursor: not-allowed;
+    }
+    
+  </style>
+</head>
+<body onload="brython()">
+  <div id="cube">
+    <div id="cubeImage"></div>
+    <img id="cubeImg" src="">
+  </div>
+  
+  <div class="controls">
+    <button id="rollBtn">Dobás</button>
+  </div>
+  <br>
+  <br>
+
+  <div id="kiiras" style="font-size: 50px; margin-top: 60px;"></div>
+
+  <script>
+    function rollDice() {
+      const cube = document.getElementById('cube');
+      const btn = document.getElementById('rollBtn');
+      
+      btn.disabled = true;
+      
+      cube.classList.remove('rolling', 'zooming');
+      cube.style.opacity = '0';
+      cube.style.transform = 'translateY(-200px) rotate(0deg)';
+      
+      void cube.offsetWidth;
+      
+      cube.classList.add('zooming');
+      
+      setTimeout(() => {
+        btn.disabled = false;
+      }, 2300);
+    }
+    
+    document.getElementById('rollBtn').addEventListener('click', rollDice);
+  
+  </script>
+  <script type="text/python" src="main.py"></script>
+</body>
+</html>
